@@ -12,7 +12,7 @@ class DioHelper {
     );
   }
 
- static Future<Response> login({
+static Future<Response> login({
   required String url,
   required Map<String, dynamic> data,
   String lang = 'en',
@@ -24,17 +24,15 @@ class DioHelper {
     if (token != null) 'token': token,
   };
 
-  final encodedQuery = data.entries.map((entry) {
-    final key = Uri.encodeComponent(entry.key);
-    final value = Uri.encodeComponent(entry.value.toString());
-    return '$key=$value';
-  }).join('&');
+  print("Login URL: ${dio!.options.baseUrl}$url");
+  print("Login Body: $data");
 
-  final fullUrl = '$url?$encodedQuery';
-  print("loginURL: ${dio!.options.baseUrl}$fullUrl");
-
-  return await dio!.post(fullUrl);
+  return await dio!.post(
+    url,
+    data: data, 
+  );
 }
+
 
   static Future<Response> getData({
   required String url,
